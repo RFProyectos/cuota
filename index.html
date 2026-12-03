@@ -54,7 +54,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--pri);font-weight:700;
 <h2><span>2</span>¿Cuánto das de prima al reservar?</h2>
 <div class="big" id="prv"></div>
 <p class="hint" id="prh"></p>
-<input id="pr" type="range" min="1000" max="22000" step="250" value="5000" aria-label="Prima">
+<input id="pr" type="range" min="0" max="22000" step="250" value="5000" aria-label="Prima">
 <div class="chips c4" id="pc"></div>
 </section>
  
@@ -107,7 +107,7 @@ mk("pc",PCTS.map(function(p,i){return [p+"%",i]}),function(a){prima=pv(a[1]);cal
 mk("pz",PZ.map(function(m){return [(m/12)+" años",m]}),function(a){N=a[1];calc()});
 function pmt(s,n){return s*R/(1-Math.pow(1+R,-n))}
 function calc(){var P=T[ti][1],pr=$("pr"),pl=$("pl");
- prima=Math.min(Math.max(prima,1000),P);pr.max=P;pr.value=prima;pl.value=N;
+ prima=Math.min(Math.max(prima,0),P);pr.max=P;pr.value=prima;pl.value=N;
  var s=P-prima,fin=s>0,cuota=fin?pmt(s,N):0,total=prima+cuota*N;
  $("prv").textContent=fi(prima);$("prh").textContent="Es el "+Math.round(prima/P*100)+"% del precio ("+fi(P)+"). Se paga una sola vez.";
  $("plv").textContent=dur(N);$("plh").innerHTML=fin?"Pagas el saldo de <b>"+fm(s)+"</b> en <b>"+N+" cuotas</b> mensuales.":"Pagas todo con la prima: no hay saldo.";
