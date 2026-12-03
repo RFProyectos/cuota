@@ -101,7 +101,7 @@ function dur(m){var y=Math.floor(m/12),r=m%12;return y?y+(y===1?" año":" años"
 function mk(id,arr,click){var c=$(id);arr.forEach(function(a){var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed","false");b.innerHTML=a[0];b.onclick=function(){click(a)};c.appendChild(b)})}
 function mark(id,fn){[].forEach.call($(id).children,function(b,i){b.setAttribute("aria-pressed",fn(i)?"true":"false")})}
 var PCTS=[10,20,30,50],PZ=[60,120,144,180];
-function pv(i){var P=T[ti][1];return Math.min(P,Math.max(1000,Math.round(P*PCTS[i]/100/250)*250))}
+function pv(i){var P=T[ti][1];return Math.min(P,Math.max(0,Math.round(P*PCTS[i]/100/250)*250))}
 mk("lots",T.map(function(t){return [t[0]+"<small>"+fi(t[1])+"</small>",t[1]]}),function(a){ti=T.findIndex(function(t){return t[1]===a[1]});calc()});
 mk("pc",PCTS.map(function(p,i){return [p+"%",i]}),function(a){prima=pv(a[1]);calc()});
 mk("pz",PZ.map(function(m){return [(m/12)+" años",m]}),function(a){N=a[1];calc()});
