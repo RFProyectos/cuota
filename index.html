@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcula tu cuota en Mirador de Piedras Azules</title>
+<style>
+:root{--bg:#f4f8f9;--card:#fff;--ink:#1b2a34;--mut:#5d6f7a;--pri:#0f4c5c;--on:#fff;--acc:#c2410c;--line:#d5e2e7;--chip:#e8f1f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#17262e;--ink:#e8f1f3;--mut:#9fb3bd;--pri:#5fb3c4;--on:#0f1a20;--acc:#ff8a4c;--line:#2a3d47;--chip:#203540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a20;--card:#17262e;--ink:#e8f1f3;--mut:#9fb3bd;--pri:#5fb3c4;--on:#0f1a20;--acc:#ff8a4c;--line:#2a3d47;--chip:#203540;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:560px;margin:0 auto;padding:16px 16px 190px}
+h1{font-size:25px;line-height:1.2;margin:8px 0 6px;color:var(--pri)}
+h2{font-size:18px;margin:0 0 12px;color:var(--pri)}
+h2 span{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--pri);color:var(--on);font-size:15px;margin-right:8px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.big{font-size:34px;font-weight:700;color:var(--acc);line-height:1.1}
+.hint{color:var(--mut);font-size:14px;margin:0}
+input[type=range]{width:100%;height:36px;accent-color:var(--acc);margin:6px 0 8px}
+.chips{display:grid;gap:8px;margin:4px 0 12px}.chips>*{min-width:0}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chip{min-height:52px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;font:inherit;font-size:15px;padding:6px 2px;cursor:pointer;line-height:1.25}
+.chip small{display:block;color:var(--mut);font-size:13px}
+.chip[aria-pressed="true"]{background:var(--pri);color:var(--on);border-color:var(--pri)}.chip[aria-pressed="true"] small{color:var(--on)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+details{margin-top:12px}summary{cursor:pointer;color:var(--pri);font-weight:700;min-height:40px;display:flex;align-items:center}
+.btn{display:block;width:100%;min-height:52px;text-align:center;padding:14px;border-radius:12px;background:var(--pri);color:var(--on);font-weight:700;text-decoration:none;font-size:16px}
+.note{background:var(--chip);border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;margin:14px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:4px solid var(--pri);box-shadow:0 -8px 20px rgba(0,0,0,.2);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div.in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.bar .big{font-size:27px}.bar .mut{font-size:13px;line-height:1.3}
+.tag{display:inline-block;background:var(--pri);color:var(--on);font-weight:800;letter-spacing:.08em;font-size:15px;padding:2px 14px;border-radius:999px;margin-bottom:4px}
+@media (max-width:420px){main{padding:12px 12px 190px}h1{font-size:22px}.card{padding:14px}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{font-size:14px}.big{font-size:28px}.bar{padding-left:12px;padding-right:12px}.bar .big{font-size:23px}.bar .mut{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Calcula tu cuota en Mirador de Piedras Azules</h1>
+<p class="mut">Sigue los 3 pasos y mira abajo cuánto pagarías.</p>
+ 
+<section class="card">
+<h2><span>1</span>Elige tu lote</h2>
+<div class="chips c3" id="lots"></div>
+</section>
+ 
+<div class="note">
+<p style="margin:0 0 6px;font-weight:700;color:var(--pri)">Así funciona tu plan</p>
+<p style="margin:0">La <b>prima</b> se paga en <b>un solo pago al reservar</b> tu lote. El <b>saldo</b> se financia hasta en <b>180 meses (15 años)</b> con 10% de interés anual sobre saldo, en cuotas fijas.</p>
+</div>
+ 
+<section class="card">
+<h2><span>2</span>¿Cuánto das de prima al reservar?</h2>
+<div class="big" id="prv"></div>
+<p class="hint" id="prh"></p>
+<input id="pr" type="range" min="1000" max="22000" step="250" value="5000" aria-label="Prima">
+<div class="chips c4" id="pc"></div>
+</section>
+ 
+<section class="card">
+<h2><span>3</span>¿En cuánto tiempo pagas el saldo?</h2>
+<div class="big" id="plv"></div>
+<p class="hint" id="plh" style="background:var(--chip);border-radius:10px;padding:10px;color:var(--ink)"></p>
+<input id="pl" type="range" min="12" max="180" step="1" value="180" aria-label="Plazo">
+<div class="chips c4" id="pz"></div>
+<p class="mut">Plazo de 12 a 180 meses. Cada botón muestra tu cuota mensual con ese plazo.</p>
+</section>
+ 
+<section class="card">
+<h2>Tu resumen</h2>
+<p>Total a pagar: <b id="tt"></b></p>
+<details><summary>Ver detalle</summary>
+<div class="row"><span>Precio del lote</span><b id="d1"></b></div>
+<div class="row"><span>Prima al reservar</span><b id="d2"></b></div>
+<div class="row"><span>Saldo financiado</span><b id="d3"></b></div>
+<div class="row"><span>Intereses</span><b id="d4"></b></div>
+</details>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener" style="margin-top:14px">Quiero este plan por WhatsApp</a>
+<p class="mut" style="margin-top:12px">Tasa de 10% anual sobre saldo, cuota fija. Cifras aproximadas; las condiciones finales constan en el contrato.</p>
+</section>
+ 
+<section class="card">
+<h2>¿Prefieres otro plan?</h2>
+<p>También hay planes sin prima y/o con descuento por pronto pago y 2 años sin intereses.</p>
+<a class="btn" id="op" href="#" target="_blank" rel="noopener" style="background:transparent;color:var(--pri);border:2px solid var(--pri)">Pregunta por otros planes</a>
+</section>
+</main>
+ 
+<div class="bar"><div class="in">
+<div><div class="tag">PRIMA</div><div class="big" id="a1"></div><div class="mut">Un solo pago al reservar</div></div>
+<div><div class="tag">CUOTA</div><div class="big" id="a2"></div><div class="mut" id="a2l"></div></div>
+</div></div>
+ 
+<script>
+var WA="50375871281",R=0.1/12,T=[["Estándar",18000],["Preferente",22000],["Premium",25000]],ti=1,prima=5000,N=180;
+var $=function(i){return document.getElementById(i)};
+var fm=function(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var fi=function(n){return "$"+n.toLocaleString("en-US")};
+function dur(m){var y=Math.floor(m/12),r=m%12;return y?y+(y===1?" año":" años")+(r?" y "+r+" m":""):r+" meses"}
+function mk(id,arr,click){var c=$(id);arr.forEach(function(a){var b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed","false");b.innerHTML=a[0];b.onclick=function(){click(a)};c.appendChild(b)})}
+function mark(id,fn){[].forEach.call($(id).children,function(b,i){b.setAttribute("aria-pressed",fn(i)?"true":"false")})}
+var PCTS=[10,20,30,50],PZ=[60,120,144,180];
+function pv(i){var P=T[ti][1];return Math.min(P,Math.max(1000,Math.round(P*PCTS[i]/100/250)*250))}
+mk("lots",T.map(function(t){return [t[0]+"<small>"+fi(t[1])+"</small>",t[1]]}),function(a){ti=T.findIndex(function(t){return t[1]===a[1]});calc()});
+mk("pc",PCTS.map(function(p,i){return [p+"%",i]}),function(a){prima=pv(a[1]);calc()});
+mk("pz",PZ.map(function(m){return [(m/12)+" años",m]}),function(a){N=a[1];calc()});
+function pmt(s,n){return s*R/(1-Math.pow(1+R,-n))}
+function calc(){var P=T[ti][1],pr=$("pr"),pl=$("pl");
+ prima=Math.min(Math.max(prima,1000),P);pr.max=P;pr.value=prima;pl.value=N;
+ var s=P-prima,fin=s>0,cuota=fin?pmt(s,N):0,total=prima+cuota*N;
+ $("prv").textContent=fi(prima);$("prh").textContent="Es el "+Math.round(prima/P*100)+"% del precio ("+fi(P)+"). Se paga una sola vez.";
+ $("plv").textContent=dur(N);$("plh").innerHTML=fin?"Pagas el saldo de <b>"+fm(s)+"</b> en <b>"+N+" cuotas</b> mensuales.":"Pagas todo con la prima: no hay saldo.";
+ pl.disabled=!fin;pl.style.opacity=fin?1:.4;
+ mark("lots",function(i){return i===ti});mark("pc",function(i){return pv(i)===prima});mark("pz",function(i){return PZ[i]===N});
+ [].forEach.call($("pc").children,function(b,i){b.innerHTML=PCTS[i]+"%<small>"+fi(pv(i))+"</small>"});
+ [].forEach.call($("pz").children,function(b,i){b.innerHTML=(PZ[i]/12)+" años<small>"+(fin?fi(Math.round(pmt(s,PZ[i])))+"/mes":"—")+"</small>"});
+ $("a1").textContent=fi(prima);
+ $("a2").textContent=fin?fm(cuota):"—";$("a2l").textContent=fin?N+" cuotas mensuales ("+dur(N)+")":"No hay saldo que pagar";
+ $("tt").textContent=fm(total);$("d1").textContent=fm(P);$("d2").textContent=fm(prima);$("d3").textContent=fm(s);$("d4").textContent=fm(total-P);
+ $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, me interesa un lote "+T[ti][0]+" de "+fi(P)+" en Mirador de Piedras Azules. Prima de "+fi(prima)+" al reservar"+(fin?" y "+N+" cuotas mensuales de "+fm(cuota)+" ("+dur(N)+")":" (pago completo)")+". Quisiera más información.");}
+$("pr").addEventListener("input",function(){prima=+this.value;calc()});
+$("pl").addEventListener("input",function(){N=+this.value;calc()});
+$("op").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, me interesa conocer los planes de pago sin prima y con descuento por pronto pago de Mirador de Piedras Azules.");
+calc();
+</script>
+</body>
+</html>
+ 
+Claude terminó la respuesta
